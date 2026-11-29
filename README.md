@@ -6,7 +6,7 @@
 
 Official agent skills for operating an XPlanner content workspace from compatible AI agents.
 
-The `$xplanner` skill teaches an agent how to discover the correct Workspace and Social Set, work from saved ideas, create platform-specific drafts for X, LinkedIn, and Threads, manage media, plan posts, and preserve user control over publishing and deletion.
+The `$xplanner` skill teaches an agent how to discover the correct Workspace and Social Set, work from saved ideas, create platform-specific drafts for X, LinkedIn, Threads, Facebook, Instagram, and YouTube Shorts, manage media within live platform limits, plan posts against each Social Set's posting schedule, and preserve user control over publishing and deletion.
 
 Real account actions run through the [XPlanner remote MCP server](https://mcp.xplanner.co/mcp) and OAuth. This repository does not ship a separate XPlanner CLI and does not store API keys.
 
@@ -39,7 +39,8 @@ Complete the XPlanner OAuth flow when your client asks you to sign in. See the [
 ## Example Requests
 
 - “Show me the ideas saved for this Workspace.”
-- “Turn these three ideas into distinct X, LinkedIn, and Threads drafts.”
+- “Turn these three ideas into distinct X, LinkedIn, Threads, and Instagram drafts.”
+- “Attach this image to the draft and check it fits every selected platform.”
 - “Find open days next week and schedule the approved drafts.”
 - “Prepare the next two weeks for both brands, but keep everything as drafts.”
 
@@ -49,6 +50,7 @@ Complete the XPlanner OAuth flow when your client asks you to sign in. See the [
 - Preserve the source idea relationship when turning an idea into a post.
 - Represent related platform versions as one post record with platform-specific text.
 - Create drafts by default.
+- Upload original media; XPlanner prepares per-platform copies and never modifies the original.
 - Publish or permanently delete only when the user explicitly requests the exact action.
 - Report partial batch outcomes accurately; XPlanner does not currently expose an atomic Content Run tool.
 
@@ -71,7 +73,7 @@ skills/
 npm test
 ```
 
-The verifier checks the canonical skill name, remote MCP endpoint, current 27-tool contract, safety boundaries, and repository installation instructions.
+The verifier checks the canonical skill name, remote MCP endpoint, current 36-tool contract, platform media limits, safety boundaries, and repository installation instructions.
 
 Learn more at [XPlanner for AI Agents](https://xplanner.co/en/ai-agents).
 
