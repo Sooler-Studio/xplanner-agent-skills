@@ -114,7 +114,7 @@ Chat assistants that cannot send file bytes should use `xplanner_import_media_fr
 
 Always read the live numbers from `xplanner_get_platform_capabilities`; availability and limits are identity-specific and some kinds require extra feature access. The values below were verified on 29 November 2026.
 
-Upload ceilings per file: images 30 MiB, GIFs 15 MiB, videos 100 MiB (YouTube Shorts 256 MiB), PDF documents 20 MiB. Import tools enforce the server's canonical limits.
+Upload ceilings per file: images 30 MiB, GIFs 15 MiB, videos 256 MiB, PDF documents 20 MiB. These are XPlanner's upload limits, not the platforms' limits — never tell the user a platform accepts 30 MiB images or 256 MiB videos. When a platform's own limit is lower (for example X images 5 MB, Instagram and Threads 8 MB), XPlanner prepares a copy for that platform just under its limit without visible quality loss; the original stays unchanged. In `xplanner_get_platform_capabilities`, `maxImageUploadBytes`/`maxVideoUploadBytes` are these XPlanner upload limits; `maxImageBytes`/`maxVideoBytes` are the platform's own limits (the size of the copy XPlanner prepares). Import tools enforce the server's canonical limits.
 
 | Platform / kind    | Items per post | Images | Videos | Images + videos mixed | Video length | Platform image size |
 | ------------------ | -------------- | ------ | ------ | --------------------- | ------------ | ------------------- |

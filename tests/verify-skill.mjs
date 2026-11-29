@@ -106,7 +106,9 @@ assert.ok(
 
 // Platform media limits verified live on 29 November 2026.
 for (const limit of [
-  "Upload ceilings per file: images 30 MiB, GIFs 15 MiB, videos 100 MiB (YouTube Shorts 256 MiB), PDF documents 20 MiB.",
+  "Upload ceilings per file: images 30 MiB, GIFs 15 MiB, videos 256 MiB, PDF documents 20 MiB.",
+  "These are XPlanner's upload limits, not the platforms' limits",
+  "without visible quality loss",
   "| X feed             | 0–20           | 20     | 20     | yes, incl. GIFs",
   "| Instagram carousel | 2–20 ",
   "| Facebook carousel  | 2–20 ",
@@ -127,9 +129,9 @@ for (const [pattern, message] of [
   assert.equal(pattern.test(allSkillText), false, message);
 }
 assert.equal(
-  (allSkillText.match(/256 MiB/g) ?? []).length,
-  (allSkillText.match(/YouTube Shorts 256 MiB/g) ?? []).length,
-  "256 MiB applies only to YouTube Shorts; general video uploads are 100 MiB",
+  /videos? (uploads? )?(up to )?100 MiB/i.test(allSkillText),
+  false,
+  "Video uploads are 256 MiB on every platform; 100 MiB is no longer an upload ceiling",
 );
 assert.equal(
   /`xplanner_[a-z_]*tiktok[a-z_]*`|xplanner_get_[a-z_]*publishing_readiness|xplanner_app_/.test(allSkillText),

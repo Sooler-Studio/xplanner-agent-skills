@@ -50,7 +50,7 @@ Complete the XPlanner OAuth flow when your client asks you to sign in. See the [
 - Preserve the source idea relationship when turning an idea into a post.
 - Represent related platform versions as one post record with platform-specific text.
 - Create drafts by default.
-- Upload original media; XPlanner prepares per-platform copies and never modifies the original.
+- Upload original media (XPlanner accepts images up to 30 MiB and videos up to 256 MiB — XPlanner's limits, not the platforms'); when a platform's own limit is lower, XPlanner prepares a copy just under it without visible quality loss and never modifies the original.
 - Publish or permanently delete only when the user explicitly requests the exact action.
 - Report partial batch outcomes accurately; XPlanner does not currently expose an atomic Content Run tool.
 
