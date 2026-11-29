@@ -83,7 +83,9 @@ for (const invariant of [
   "There is no atomic Content Run tool",
   "Scheduling is not authorization for immediate publishing.",
   "upload → register → attach",
-  "Do not resize, recompress, convert",
+  "Fit media to each target platform before uploading when you can process files",
+  "upload one file per platform",
+  "as a last resort",
   "The original asset is never modified.",
   "Always read the live numbers from `xplanner_get_platform_capabilities`",
 ]) {
@@ -108,7 +110,6 @@ assert.ok(
 for (const limit of [
   "Upload ceilings per file: images 30 MiB, GIFs 15 MiB, videos 256 MiB, PDF documents 20 MiB.",
   "These are XPlanner's upload limits, not the platforms' limits",
-  "without visible quality loss",
   "| X feed             | 0–20           | 20     | 20     | yes, incl. GIFs",
   "| Instagram carousel | 2–20 ",
   "| Facebook carousel  | 2–20 ",

@@ -114,7 +114,7 @@ Chat assistants that cannot send file bytes should use `xplanner_import_media_fr
 
 Always read the live numbers from `xplanner_get_platform_capabilities`; availability and limits are identity-specific and some kinds require extra feature access. The values below were verified on 29 November 2026.
 
-Upload ceilings per file: images 30 MiB, GIFs 15 MiB, videos 256 MiB, PDF documents 20 MiB. These are XPlanner's upload limits, not the platforms' limits — never tell the user a platform accepts 30 MiB images or 256 MiB videos. When a platform's own limit is lower (for example X images 5 MB, Instagram and Threads 8 MB), XPlanner prepares a copy for that platform just under its limit without visible quality loss; the original stays unchanged. In `xplanner_get_platform_capabilities`, `maxImageUploadBytes`/`maxVideoUploadBytes` are these XPlanner upload limits; `maxImageBytes`/`maxVideoBytes` are the platform's own limits (the size of the copy XPlanner prepares). Import tools enforce the server's canonical limits.
+Upload ceilings per file: images 30 MiB, GIFs 15 MiB, videos 256 MiB, PDF documents 20 MiB. These are XPlanner's upload limits, not the platforms' limits — never tell the user a platform accepts 30 MiB images or 256 MiB videos. Platform limits are lower (for example X images 5 MB, Instagram and Threads 8 MB). Import tools enforce the server's canonical limits.
 
 | Platform / kind    | Items per post | Images | Videos | Images + videos mixed | Video length | Platform image size |
 | ------------------ | -------------- | ------ | ------ | --------------------- | ------------ | ------------------- |
@@ -137,7 +137,7 @@ Upload ceilings per file: images 30 MiB, GIFs 15 MiB, videos 256 MiB, PDF docume
 - Stories (Instagram Business and Facebook Pages, feature-gated) take exactly one media item.
 - Image sources: JPEG, PNG, and WebP.
 - Automatic per-platform copies: when a file exceeds a selected platform's limit or uses a format the provider does not accept (for example WebP/PNG for Instagram, or images above 8 MB for Instagram and Threads), XPlanner creates a per-platform copy automatically. The original asset is never modified.
-- Do not resize, recompress, convert, or re-encode media yourself to fit platform limits. Upload the original within the upload ceilings and let XPlanner prepare the platform copies. If a target still rejects media, report the server's validation message instead of altering the file.
+- Fit media to each target platform before uploading when you can process files (code execution with ffmpeg or image tools): read `maxImageBytes`, `maxVideoBytes`, formats and durations from `xplanner_get_platform_capabilities`, then encode just under that limit while keeping quality and resolution as high as the limit allows. When targets have different limits, upload one file per platform and attach each through that target's `publishTargets[].mediaRefs` instead of shrinking a single file to the lowest limit. If you cannot process files, upload the original within the upload ceilings; XPlanner then prepares platform copies as a last resort, which takes longer. If a target still rejects media, report the server's validation message.
 
 ## Unsupported or Separate Surfaces
 

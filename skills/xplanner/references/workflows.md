@@ -108,6 +108,6 @@ Media always follows upload → register → attach.
 4. Attach the returned `ref` values to each target's `publishTargets[].mediaRefs` (full replacement list on update, with `expectedRevision`).
 5. Verify the post after the media update.
 
-Do not resize, recompress, convert, or split files yourself to fit a platform. Within the upload ceilings, XPlanner prepares per-platform copies automatically and keeps the original unchanged. If a target still rejects the media, report the server's message.
+Fit media to each target platform before uploading when you can process files (code execution with ffmpeg or image tools): read `maxImageBytes`, `maxVideoBytes`, formats and durations from `xplanner_get_platform_capabilities`, then encode just under that limit while keeping quality and resolution as high as the limit allows. When targets have different limits, upload one file per platform and attach each through that target's `publishTargets[].mediaRefs` instead of shrinking a single file to the lowest limit. If you cannot process files, upload the original within the upload ceilings; XPlanner then prepares platform copies as a last resort, which takes longer. If a target still rejects the media, report the server's message.
 
 If the environment can neither import by URL nor upload the binary, stop after explaining the missing capability; do not claim the asset was registered.

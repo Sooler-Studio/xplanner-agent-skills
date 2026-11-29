@@ -25,7 +25,7 @@ Manage the user's real XPlanner content system instead of treating XPlanner as a
    - For a saved idea, prefer `xplanner_convert_idea_to_post`, then update the returned post with the intended targets and platform copy.
    - For source-free content, use `xplanner_create_post` with the correct `workspaceId`, `socialSetId`, and an explicit target for every intended account.
 5. Create distinct copy for each selected platform rather than cross-posting identical text by default.
-6. Attach media through upload → register → attach. Upload or import the original file; XPlanner prepares per-platform copies when a platform limit or format requires it.
+6. Attach media through upload → register → attach. When you can process files, fit each file to the target platform's limits first (one file per platform when limits differ); otherwise upload the original and XPlanner prepares platform copies as a last resort.
 7. Keep the result as a draft, or schedule it only when the user requested a date or planning outcome.
 8. Re-read the created or updated post before reporting completion.
 9. Mark a published platform target as a winner only when the user explicitly asks to classify that specific platform result; this is outcome metadata, not a post lifecycle status.
@@ -35,7 +35,7 @@ For exact tool names, scopes, data-model rules, platform media limits, and unsup
 ## Media Rules
 
 - Read live media limits from `xplanner_get_platform_capabilities`; never rely on remembered provider limits (for example, X accepts up to 20 mixed media items per post through XPlanner).
-- Do not resize, recompress, convert, or re-encode files yourself to satisfy platform limits. XPlanner creates per-platform copies automatically and never modifies the original.
+- Fit media to each target platform before uploading when you can process files (code execution with ffmpeg or image tools): read `maxImageBytes`, `maxVideoBytes`, formats and durations from `xplanner_get_platform_capabilities`, then encode just under that limit while keeping quality and resolution as high as the limit allows. When targets have different limits, upload one file per platform and attach each through that target's `publishTargets[].mediaRefs` instead of shrinking a single file to the lowest limit. If you cannot process files, upload the original within the upload ceilings; XPlanner then prepares platform copies as a last resort, which takes longer.
 - If the client cannot send file bytes, use `xplanner_import_media_from_url` with a public HTTPS file URL or a user-attached chat file.
 
 ## Permission and Mutation Rules
