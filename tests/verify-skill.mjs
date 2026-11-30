@@ -32,7 +32,10 @@ const expectedTools = [
   "xplanner_get_media_download_url",
   "xplanner_get_platform_capabilities",
   "xplanner_get_post",
+  "xplanner_get_posting_schedule",
   "xplanner_get_usage",
+  "xplanner_import_instagram_media",
+  "xplanner_import_media_from_url",
   "xplanner_list_accounts",
   "xplanner_list_folders",
   "xplanner_list_ideas",
@@ -40,6 +43,7 @@ const expectedTools = [
   "xplanner_list_posts",
   "xplanner_list_social_sets",
   "xplanner_list_workspaces",
+  "xplanner_open_app",
   "xplanner_publish_post",
   "xplanner_reconcile_post_target",
   "xplanner_register_media_asset",
@@ -75,14 +79,66 @@ for (const invariant of [
   "Create a draft first",
   "not a separate calendar resource",
   "Report partial success accurately",
+  "outcome metadata, not a post lifecycle status",
   "There is no atomic Content Run tool",
   "Scheduling is not authorization for immediate publishing.",
+  "upload → register → attach",
+  "Fit media to each target platform before uploading when you can process files",
+  "upload one file per platform",
+  "as a last resort",
+  "The original asset is never modified.",
+  "Always read the live numbers from `xplanner_get_platform_capabilities`",
 ]) {
   assert.ok(
     `${skill}\n${toolContract}\n${workflows}`.includes(invariant),
     `Missing invariant: ${invariant}`,
   );
 }
+
+assert.ok(
+  toolContract.includes(
+    `Verified against the ${expectedTools.length}-tool remote MCP surface on 29 November 2026.`,
+  ),
+  "The tool contract must state the verified tool count and date",
+);
+assert.ok(
+  readme.includes(`current ${expectedTools.length}-tool contract`),
+  "README must state the current tool count",
+);
+
+// Platform media limits verified live on 29 November 2026.
+for (const limit of [
+  "Upload ceilings per file: images 30 MiB, GIFs 15 MiB, videos 256 MiB, PDF documents 20 MiB.",
+  "These are XPlanner's upload limits, not the platforms' limits",
+  "| X feed             | 0–20           | 20     | 20     | yes, incl. GIFs",
+  "| Instagram carousel | 2–20 ",
+  "| Facebook carousel  | 2–20 ",
+  "| Threads carousel   | 2–20 ",
+  "| LinkedIn carousel  | 2–20 ",
+  "X accepts up to 20 media items per post in any image/GIF/video mix",
+]) {
+  assert.ok(toolContract.includes(limit), `Missing platform limit: ${limit}`);
+}
+
+const allSkillText = `${skill}\n${toolContract}\n${workflows}\n${readme}`;
+for (const [pattern, message] of [
+  [/up to (?:4|four) (?:images|media)/i, "Stale X four-media limit"],
+  [/2[–-]10 (?:images|items)/i, "Stale ten-item carousel limit"],
+  [/at most three entries/i, "Stale three-target limit"],
+  [/legacy `accountId`/i, "Idea/folder/media tools no longer take accountId"],
+]) {
+  assert.equal(pattern.test(allSkillText), false, message);
+}
+assert.equal(
+  /videos? (uploads? )?(up to )?100 MiB/i.test(allSkillText),
+  false,
+  "Video uploads are 256 MiB on every platform; 100 MiB is no longer an upload ceiling",
+);
+assert.equal(
+  /`xplanner_[a-z_]*tiktok[a-z_]*`|xplanner_get_[a-z_]*publishing_readiness|xplanner_app_/.test(allSkillText),
+  false,
+  "Review-host TikTok tools and app-only UI tools are not part of the public contract",
+);
 
 assert.equal(
   /xplanner-content-manager|xplanner login|xplanner ideas|xplanner posts/.test(
