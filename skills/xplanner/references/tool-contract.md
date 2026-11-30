@@ -104,11 +104,11 @@ Default to `mode: "draft"`. Even though `mode: "publish_now"` exists, the skill 
 
 Media path: upload → register → attach.
 
-1. Get the file into XPlanner: reuse an existing asset, import it (`xplanner_import_media_from_url` or `xplanner_import_instagram_media`), or create an upload URL, `PUT` the original bytes with the file's MIME type as `Content-Type`, then register the asset. Do not register a file before the upload succeeds. The server measures size, type, and dimensions from the real file.
+1. Get the file into XPlanner: reuse an existing asset, import it (`xplanner_import_media_from_url` or `xplanner_import_instagram_media`), or create an upload URL (send `mimeType` and, when known, `sizeBytes`; a file over the limit is rejected before a URL is issued), `PUT` the original bytes to `signedUrl` with exactly the returned `uploadHeaders`, then register the asset. Do not register a file before the upload succeeds. The server measures size, type, and dimensions from the real file.
 2. Attach the returned `ref` values in `publishTargets[].mediaRefs` (and the post-level `mediaRefs` pool). Never paste media URLs into post text.
 3. Re-read the post to verify the attachment.
 
-Chat assistants that cannot send file bytes should use `xplanner_import_media_from_url` rather than the signed upload URL. PDFs (LinkedIn documents, feature-gated) use the `post-documents` bucket with `application/pdf`.
+Chat assistants that cannot send file bytes should use `xplanner_import_media_from_url` rather than the signed upload URL. The upload URL is on XPlanner's own host `upload.xplanner.co` (`uploadHost` in the response). If the `PUT` to `signedUrl` is blocked (network error, connection refused, or a 403 from a sandboxed code environment), do not stop with an error. Follow the response's `networkHelp`: ask the user to allow the `uploadHost` (`upload.xplanner.co`) — in Claude: Settings → Capabilities → Code execution → Additional allowed domains — then retry the same upload. If they cannot allow it, import the file from a public HTTPS URL with `xplanner_import_media_from_url`. A register call for an object that never arrived returns `MEDIA_OBJECT_MISSING`. PDFs (LinkedIn documents, feature-gated) use the `post-documents` bucket with `application/pdf`.
 
 ## Platform Media Limits
 

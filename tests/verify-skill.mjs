@@ -88,6 +88,10 @@ for (const invariant of [
   "as a last resort",
   "The original asset is never modified.",
   "Always read the live numbers from `xplanner_get_platform_capabilities`",
+  "`upload.xplanner.co`",
+  "Settings → Capabilities → Code execution → Additional allowed domains",
+  "do not stop with an error",
+  "`networkHelp`",
 ]) {
   assert.ok(
     `${skill}\n${toolContract}\n${workflows}`.includes(invariant),
