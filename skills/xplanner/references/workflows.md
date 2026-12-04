@@ -105,7 +105,7 @@ Media always follows upload → register → attach.
    - Public HTTPS file URL or a user-attached chat file: `xplanner_import_media_from_url`.
    - Public Instagram post: `xplanner_import_instagram_media` with the Meta CDN file URL.
    - Client that can send HTTP requests: `xplanner_create_media_upload_url` (with `mimeType` and `sizeBytes`), `PUT` the file to `signedUrl` with the returned `uploadHeaders`, then `xplanner_register_media_asset` only after the upload succeeds.
-   - Upload blocked by the sandbox network: follow `networkHelp`; ask the user to allow `upload.xplanner.co` (Claude: Settings → Capabilities → Code execution → Additional allowed domains) and retry, or fall back to `xplanner_import_media_from_url`. Never stop with only the network error.
+   - Upload blocked by the sandbox network: follow `networkHelp`; ask the user to allow `upload.xplanner.co` in their AI client's current network or domain settings (no fixed menu path; Claude, ChatGPT/Codex, Grok and others change them) and retry, or fall back to `xplanner_import_media_from_url`. Never stop with only the network error.
 4. Attach the returned `ref` values to each target's `publishTargets[].mediaRefs` (full replacement list on update, with `expectedRevision`).
 5. Verify the post after the media update.
 

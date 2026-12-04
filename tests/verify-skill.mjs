@@ -89,7 +89,7 @@ for (const invariant of [
   "The original asset is never modified.",
   "Always read the live numbers from `xplanner_get_platform_capabilities`",
   "`upload.xplanner.co`",
-  "Settings → Capabilities → Code execution → Additional allowed domains",
+  "current network or domain settings",
   "do not stop with an error",
   "`networkHelp`",
 ]) {
